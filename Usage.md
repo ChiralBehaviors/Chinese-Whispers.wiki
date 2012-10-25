@@ -36,3 +36,18 @@ The Gossip protocol requires a list of seed hosts in order to bootstrap the syst
 The last two parameters define how long an endpoint has to be quarantined before the system will allow it to reenter the gossip set.  This prevents some nasty thrashing and should not be set to too low of a value.  The value is in milliseconds and should be greater than the gossip period.   The unreachable delay determines how long an endpoint has to be unreachable before the protocol will give up trying to contact them.  
 
 The gossip protocol periodically retries dead members to reform after partions, so setting this value too low will promote partitioned groups that will no longer be able to communicate.  This value is in milliseconds, and setting this value in the realm of hours to days are good ideas.
+
+## Construction of the Gossip instance
+
+The Gossip instance has a number of convenience parameters that provide default settings, but they all ground out to this constructor
+
+    Gossip(NoArgGenerator idGenerator, GossipListener stateListener,
+           GossipCommunications communicationsService, SystemView systemView,
+           FailureDetectorFactory failureDetectorFactory, Random random,
+           int gossipInterval, TimeUnit unit, int cleanupCycles)
+
+The NoArgGenerator is the instance of the UUID generator.  It is extremely important that UUIDs generated within the system be unique and no, UUID.randomUUID() is not sufficient to ensure this.  The default id generator used is one based on the MAC address of the network and the system time.  The GossipListener is the recipient of the notification events from the gossip protocol.  This is an instance you supply.  The communications instance, the system view instance and the failure detection factory are the instances you created previously as described earlier.
+
+The source of entropy for the Gossip instance must also be of high quality and may be the same shared instance with the system view instance.  The gossip interval parameters control how often the gossip protocol is run.  Setting this too high will correspondingly create more CPU load and use more bandwidth.  3 seconds does is not unreasonable.
+
+Finally, the Gossip protocol needs to know how many gossip cycles to wait before declaring a suspected endpoint as dead.  A good number is 3, but your mileage may vary.  Due to the epidemic nature of the gossip protocol, the system has a large amount of variation at the early phases of the system evolution, or when there is a large churn in membership.  Consequently there is a tension between the random nature of the protocol and the failure detection mechanism.  The protocol therefore uses the cycle time parameter to determine if the endpoint really is dead or if there is just a bit of churn in the system which confuses the failure detectors.
