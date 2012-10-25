@@ -3,13 +3,16 @@
 ### The public protocol of Gossip instance
 
 Starting and stopping the gossip service:
+
     void start()
     void terminate()
 
 Querying
+
     InetSocketAddress getLocalAddress()
 
 State Replication
+
     UUID register(byte[] state)
     void update(UUID id, byte[] state)
     void deregister(UUID id)
