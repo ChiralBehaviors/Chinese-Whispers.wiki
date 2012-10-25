@@ -1,6 +1,6 @@
 # Construction
 
-Construction of the Gossip instance requires a number of collaborators.  The three non standard collaborators are the UdpCommunications instance, the SystemView instance and the HMAC instance.
+Construction of the Gossip instance requires a number of collaborators.  The four non standard collaborators are the UdpCommunications instance, the SystemView instance, the HMAC instance and the FailureDetectorFactory.
 
 ## Construction of the HMAC instance
 
@@ -36,6 +36,10 @@ The Gossip protocol requires a list of seed hosts in order to bootstrap the syst
 The last two parameters define how long an endpoint has to be quarantined before the system will allow it to reenter the gossip set.  This prevents some nasty thrashing and should not be set to too low of a value.  The value is in milliseconds and should be greater than the gossip period.   The unreachable delay determines how long an endpoint has to be unreachable before the protocol will give up trying to contact them.  
 
 The gossip protocol periodically retries dead members to reform after partions, so setting this value too low will promote partitioned groups that will no longer be able to communicate.  This value is in milliseconds, and setting this value in the realm of hours to days are good ideas.
+
+## Construction of the FailureDetectoryFactory
+
+The failure detector is a central part of the gossip protocol and is used to determine whether an endpoint has failed and must be culled from the system.  The FailureDetectorFactory is an interface and you must either choose one of the supplied failure detectors, or supply your own implementation.  Please see XXXX for construction of the supplied failure detectors.
 
 ## Construction of the Gossip instance
 
