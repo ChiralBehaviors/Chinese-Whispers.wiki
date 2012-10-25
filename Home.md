@@ -6,6 +6,10 @@ The system provides a model where each node may have one or more pieces of binar
 
 This service designed to quickly and cheaply replicate small pieces of state that are key to setting up to larger contexts that can more efficiently maintain larger segments of state.
 
+## Dependencies
+
+The Chinese Whisper replication service requires accurate system clocks with minimal skew across all the member nodes.  This means that NTP (the network time protocol) is required to be run to synchronize all the members to the same time base.  The system can tolerate a reasonably wide skew between the nodes, but given the ubiquity and necessity of NTP in modern distributed services, there really is no reason you shouldn't be running NTP on all your nodes.  Fair warning, though: if you forget to synchronize the member's clocks, you will not have a working system.
+
 * [System design and architecture](https://github.com/Hellblazer/Chinese-Whispers/wiki/System-Design-and-Architecture)
 * [Instance construction](https://github.com/Hellblazer/Chinese-Whispers/wiki/Instance-Construction)
 * [Usage](https://github.com/Hellblazer/Chinese-Whispers/wiki/Usage)
