@@ -39,7 +39,7 @@ The gossip protocol periodically retries dead members to reform after partions, 
 
 ## Construction of the FailureDetectoryFactory
 
-The failure detector is a central part of the gossip protocol and is used to determine whether an endpoint has failed and must be culled from the system.  The FailureDetectorFactory is an interface and you must either choose one of the supplied failure detectors, or supply your own implementation.  Please see XXXX for construction of the supplied failure detectors.
+The failure detector is a central part of the gossip protocol and is used to determine whether an endpoint has failed and must be culled from the system.  The FailureDetectorFactory is an interface and you must either choose one of the supplied failure detectors, or supply your own implementation.  Please see the [Failure Detector page](https://github.com/Hellblazer/Chinese-Whispers/wiki/Failure-Detectors) for construction of the supplied failure detectors.
 
 ## Construction of the Gossip instance
 
