@@ -18,3 +18,21 @@ The UdpCommunications instance is the underlying UDP communications system.  The
                        int sendBufferMultiplier, HMAC mac)
 
 The socket is the UDP datagram socket that will be used for communications, the executor is the thread pool used to dispatch received messages to the Gossip instance.  The receive and send buffer multipliers are used to configure these parameters on the datagram socket.  Under load, the OS will discard datagrams when the socket already has a datagram ready to receive, or one that it has not sent.  The default buffer multipliers are both 4 and this provides a good compromise to minimize the number of dropped datagrams due to high load.  The HMAC of the UdpCommunications is not optional and must not be null.
+
+## Construction of the SystemView instance
+
+The System view instance provides the management of the various endpoint sets that are required for the Gossip protocol.  The SystemView has one constructor
+
+    SystemView(Random random, InetSocketAddress localAddress,
+               Collection<InetSocketAddress> seedHosts,
+               int quarantineDelay, int unreachableDelay)
+
+The random source of entropy is central to the Gossip protocol, and if this is not a high quality source of entropy, the Gossip protocol will suffer greatly.  Consequently, you should always provide a SecureRandom or equivalent to ensure quality entropy.
+
+The localAddress of the system view must be the same as the endpoint for the UdpCommunications.  The standard procedure is to construct the UdpCommunications first and then use the getLocalAddress() method on the communications instance to construct the system view.
+
+The Gossip protocol requires a list of seed hosts in order to bootstrap the system.  Not all the seed hosts have to be up and part of the gossip system, nor does this set of seed hosts required to be the same on all members of the gossip set. However, there must be some common thread that all members can eventually discover each other or you will end up with partitioned clusters that cannot communicate with each other.
+
+The last two parameters define how long an endpoint has to be quarantined before the system will allow it to reenter the gossip set.  This prevents some nasty thrashing and should not be set to too low of a value.  The value is in milliseconds and should be greater than the gossip period.   The unreachable delay determines how long an endpoint has to be unreachable before the protocol will give up trying to contact them.  
+
+The gossip protocol periodically retries dead members to reform after partions, so setting this value too low will promote partitioned groups that will no longer be able to communicate.  This value is in milliseconds, and setting this value in the realm of hours to days are good ideas.
