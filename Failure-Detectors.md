@@ -8,4 +8,5 @@ Failure detectors are endpoint based and a factory pattern is used to create the
 
 Several failure detectors are provided with the system and provide varying implementations of failure detectors.
 
-* AdaptiveFailureDetector - An adaptive accural failure detector based on the paper: "A New Adaptive Accrual Failure Detector for Dependable Distributed Systems" by Benjamin Satzger, Andreas Pietzowski, Wolfgang Trumler, Theo Ungerer
+* AdaptiveFailureDetector
+  An adaptive accural failure detector based on the paper: "A New Adaptive Accrual Failure Detector for Dependable Distributed Systems" by Benjamin Satzger, Andreas Pietzowski, Wolfgang Trumler, Theo Ungerer
