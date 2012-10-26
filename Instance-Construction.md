@@ -17,7 +17,7 @@ The UdpCommunications instance is the underlying UDP communications system.  The
                        int receiveBufferMultiplier,
                        int sendBufferMultiplier, HMAC mac)
 
-The socket is the UDP datagram socket that will be used for communications, the executor is the thread pool used to dispatch received messages to the Gossip instance.  The receive and send buffer multipliers are used to configure these parameters on the datagram socket.  Under load, the OS will discard datagrams when the socket already has a datagram ready to receive, or one that it has not sent.  The default buffer multipliers are both 4 and this provides a good compromise to minimize the number of dropped datagrams due to high load.  The HMAC of the UdpCommunications is not optional and must not be null.
+The socket is the UDP datagram socket that will be used for communications, the executor is the thread pool used to dispatch received messages to the Gossip instance - you should provide at least 2 threads.  The receive and send buffer multipliers are used to configure these parameters on the datagram socket.  Under load, the OS will discard datagrams when the socket already has a datagram ready to receive, or one that it has not sent.  The default buffer multipliers are both 4 and this provides a good compromise to minimize the number of dropped datagrams due to high load.  The HMAC of the UdpCommunications is not optional and must not be null.
 
 ## Construction of the SystemView instance
 
@@ -45,12 +45,12 @@ The failure detector is a central part of the gossip protocol and is used to det
 
 The Gossip instance has a number of convenience parameters that provide default settings, but they all ground out to this constructor
 
-    Gossip(NoArgGenerator idGenerator, GossipListener stateListener,
+    Gossip(NoArgGenerator idGenerator,
            GossipCommunications communicationsService, SystemView systemView,
            FailureDetectorFactory failureDetectorFactory, Random random,
            int gossipInterval, TimeUnit unit, int cleanupCycles)
 
-The NoArgGenerator is the instance of the UUID generator.  It is extremely important that UUIDs generated within the system be unique and no, UUID.randomUUID() is not sufficient to ensure this.  The default id generator used is one based on the MAC address of the network and the system time.  The GossipListener is the recipient of the notification events from the gossip protocol.  This is an instance you supply.  The communications instance, the system view instance and the failure detection factory are the instances you created previously as described earlier.
+The NoArgGenerator is the instance of the UUID generator.  It is extremely important that UUIDs generated within the system be unique and no, UUID.randomUUID() is not sufficient to ensure this.  The default id generator used is one based on the MAC address of the network and the system time.  The communications instance, the system view instance and the failure detection factory are the instances you created previously as described earlier.
 
 The source of entropy for the Gossip instance must also be of high quality and may be the same shared instance with the system view instance.  The gossip interval parameters control how often the gossip protocol is run.  Setting this too high will correspondingly create more CPU load and use more bandwidth.  3 seconds does is not unreasonable.
 
