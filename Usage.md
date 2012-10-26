@@ -17,6 +17,10 @@ State Replication
     void update(UUID id, byte[] state)
     void deregister(UUID id)
 
+Setting the GossipListener
+
+    void setListener(GossipListener listener)
+
 After [construction of the Gossip instance](https://github.com/Hellblazer/Chinese-Whispers/wiki/Instance-Construction), you must start() the service.  Stopping the service is done by calling the terminate() method.  You can find out the socket address used by the gossip protocol by calling the getLocalAddress() method.
 
 State replication is controlled through the three state management methods.  To register a new piece of replicated state, call the register() method.  The UUID returned is the unique identity of this state and is used to maintain the state - so don't lose it.  
