@@ -1,9 +1,3 @@
-# Heartbeat
-
-Just realized that without a steady heartbeat from each node the failure detectors will kick in, even though they're still alive and kicking.  In my usage of the predecessor of Chinese Whispers, the primary responsibility of the system was to spread heartbeats.  In this current implementation, this is not the case, and if state isn't updated regularly, then the other members will consider the node dead.
-
-Putting back the heartbeat should simplify some of the issues with the failure detectors, as we can simply use the heartbeat for the failure detection logic and not worry about using the other state to update the failure detector logic.  I believe I can piggy back this logic on the initial gossip with just a specially UUID, marking the heartbeat state.
-
 # Hybrid System
 
 Chinese Whispers is a hybrid system in that it combines both a gossip protocol and a ring formed of its members to quickly, cheaply and reliably replicate state changes throughout its member nodes.  
@@ -30,3 +24,11 @@ However, the failure detectors in the system all have to deal with time as they 
 # Heartbeat state
 
 If there are no state changes on a node, then the liveness of the node is not propagated throughout the membership.  Consequently, nodes can be determined to be dead even though they are quite alive.  There's a number of ways to solve this, but a simple mechanism is to create a special internal heartbeat state and update that every N gossip cycles.  Eventually, we're going to send additional meta information such as suspicion matrices so we can then commandeer the heartbeat state for this.
+
+# Failure Detection
+
+Failure detection in gossip systems is tricky.  Unless the gossip is not randomized, the communication between members is purposefully randomized. The upshot is that if you're relying on intercommunication between endpoints to indicate the liveness of endpoints, you're going to be one frustrated puppy.
+
+In Chinese Whispers, I take a different approach.  The liveness of an endpoint is represented by the changing state that is replicated throughout the system.  This is why all the replicated state has a timestamp instead of a checksum, which would serve the same purpose of indicating state change.  When new state from node N shows up on node X, the failure detector uses the timestamp of the state as a proxy for the heartbeat.
+
+This results in a kind of virtual heartbeat that propagates around the membership by virtue of very epidemics of the state replication gossip.  The upshot is that endpoints that may not have heard from node M will learn of its replication of live state to some other endpoint that eventually replicated itself to node M.
