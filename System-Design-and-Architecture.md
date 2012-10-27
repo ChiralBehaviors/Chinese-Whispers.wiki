@@ -26,3 +26,7 @@ Chinese Whispers extends the gossip protocol by dynamically creating and maintai
 One of the main reasons why the system works as well as it does is the the way it uses time.  As mentioned elsewhere, Chinese Whispers requires NTP to ensure that clock skew between nodes is minimal.  We make use of time in the state replication logic, where we order state by system timestamp.  However, all this really requires is that the owning node of the state doesn't have its clock whacked out - i.e. it doesn't need to be synchronized with any other node as long as its own clock is monotonic and any state changes happen at greater than the clock frequency (i.e. >= 1 millisecond).
 
 However, the failure detectors in the system all have to deal with time as they all fundamentally work by timeout.  Because gossip is random and quite erratic, clean, consistent heartbeats are rather impossible.
+
+# Heartbeat state
+
+If there are no state changes on a node, then the liveness of the node is not propagated throughout the membership.  Consequently, nodes can be determined to be dead even though they are quite alive.  There's a number of ways to solve this, but a simple mechanism is to create a special internal heartbeat state and update that every N gossip cycles.  Eventually, we're going to send additional meta information such as suspicion matrices so we can then commandeer the heartbeat state for this.
