@@ -1,3 +1,9 @@
+# Heartbeat
+
+Just realized that without a steady heartbeat from each node the failure detectors will kick in, even though they're still alive and kicking.  In my usage of the predecessor of Chinese Whispers, the primary responsibility of the system was to spread heartbeats.  In this current implementation, this is not the case, and if state isn't updated regularly, then the other members will consider the node dead.
+
+Putting back the heartbeat should simplify some of the issues with the failure detectors, as we can simply use the heartbeat for the failure detection logic and not worry about using the other state to update the failure detector logic.  I believe I can piggy back this logic on the initial gossip with just a specially UUID, marking the heartbeat state.
+
 # Hybrid System
 
 Chinese Whispers is a hybrid system in that it combines both a gossip protocol and a ring formed of its members to quickly, cheaply and reliably replicate state changes throughout its member nodes.  
