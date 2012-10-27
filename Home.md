@@ -17,3 +17,4 @@ The Chinese Whisper replication service requires accurate system clocks with min
 * [System design and architecture](https://github.com/Hellblazer/Chinese-Whispers/wiki/System-Design-and-Architecture)
 * [Instance construction](https://github.com/Hellblazer/Chinese-Whispers/wiki/Instance-Construction)
 * [Usage](https://github.com/Hellblazer/Chinese-Whispers/wiki/Usage)
+* [To Do](https://github.com/Hellblazer/Chinese-Whispers/wiki/To-Do)
