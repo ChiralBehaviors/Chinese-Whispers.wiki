@@ -14,3 +14,9 @@ When messages are received, the protocol updates the endpoint's failure detector
 # Ring Creation
 
 Chinese Whispers extends the gossip protocol by dynamically creating and maintaining a ring of the members that allows the system to quickly broadcast state changes throughout the system.  However, due to the nature of the system, incomplete views of the system and differing views by members prevent this from being a completely foolproof broadcast system.  Instead, the system leverages the ring structure as a supplement to random gossip of the system.  Combined, the ring provides a high speed mechanism to spread new state throughout the system and the random gossip protocol to bootstrap and maintain the ring as well as fill in the inevitable gaps in a loosely coupled distributed system.
+
+# Reliance on Time
+
+One of the main reasons why the system works as well as it does is the the way it uses time.  As mentioned elsewhere, Chinese Whispers requires NTP to ensure that clock skew between nodes is minimal.  We make use of time in the state replication logic, where we order state by system timestamp.  However, all this really requires is that the owning node of the state doesn't have its clock whacked out - i.e. it doesn't need to be synchronized with any other node as long as its own clock is monotonic and any state changes happen at greater than the clock frequency (i.e. >= 1 millisecond).
+
+However, the failure detectors in the system all have to deal with time as they all fundamentally work by timeout.  Because gossip is random and quite erratic, clean, consistent heartbeats are rather impossible.
