@@ -1,13 +1,6 @@
 # Construction
 
-Construction of the Gossip instance requires a number of collaborators.  The four non standard collaborators are the UdpCommunications instance, the SystemView instance, the HMAC instance and the FailureDetectorFactory.
-
-## Construction of the HMAC instance
-
-The HMAC instance provides secure hash based message authentication within the system.  This is based on a shared key.  The HMAC uses SHA1 and allows the key to be dynamically changed while the system is operating.  The default constructor of the HMAC sets up a default key (which should not be used if you care about security).  The main constructor takes a secret key which is used to compute and validate the mac
-
-    HMAC(SecretKey key)
-
+Construction of the Gossip instance requires a number of collaborators.  The four non standard collaborators are the UdpCommunications instance, the SystemView instance, the FailureDetectorFactory.
 
 ## Construction of the UdpCommunications instance
 
@@ -15,9 +8,9 @@ The UdpCommunications instance is the underlying UDP communications system.  The
 
      UdpCommunications(DatagramSocket socket, ExecutorService executor,
                        int receiveBufferMultiplier,
-                       int sendBufferMultiplier, HMAC mac)
+                       int sendBufferMultiplier, Mac mac)
 
-The socket is the UDP datagram socket that will be used for communications, the executor is the thread pool used to dispatch received messages to the Gossip instance - you should provide at least 2 threads.  The receive and send buffer multipliers are used to configure these parameters on the datagram socket.  Under load, the OS will discard datagrams when the socket already has a datagram ready to receive, or one that it has not sent.  The default buffer multipliers are both 4 and this provides a good compromise to minimize the number of dropped datagrams due to high load.  The HMAC of the UdpCommunications is not optional and must not be null.
+The socket is the UDP datagram socket that will be used for communications, the executor is the thread pool used to dispatch received messages to the Gossip instance - you should provide at least 2 threads.  The receive and send buffer multipliers are used to configure these parameters on the datagram socket.  Under load, the OS will discard datagrams when the socket already has a datagram ready to receive, or one that it has not sent.  The default buffer multipliers are both 4 and this provides a good compromise to minimize the number of dropped datagrams due to high load.  The Mac of the UdpCommunications is not optional and must not be null.  The javax.crypto.Mac instance must be initialized with the secret key.  Note that the convenience constructors provide a default Mac, using MD5, with a fixed key.  The default Mac simply validates the messages, but does not provide authentication.
 
 ## Construction of the SystemView instance
 
