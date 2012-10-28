@@ -1,4 +1,19 @@
-# Construction
+General directions on creating your Gossip instances
+
+# GossipConfiguration bean
+
+The simplest way to construct a Gossip instance is to use the GossipConfiguration bean.
+
+    GossipConfiguration config = new GossipConfiguration();
+    Gossip gossip = config.construct();
+
+You can also construct the configuration from a YAML file:
+
+    GossipConfig config = GossipConfiguration.fromYaml(myInputStream);
+
+Everything is defaulted so you can just fill in anything you need that isn't default.  Typically, the only thing you must define are the gossip seed addresses.
+
+# Manual Construction
 
 Construction of the Gossip instance requires a number of collaborators.  The four non standard collaborators are the UdpCommunications instance, the SystemView instance, the FailureDetectorFactory.
 
