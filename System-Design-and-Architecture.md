@@ -1,4 +1,3 @@
-
 # UDP
 
 Chinese Whispers uses UDP for the underlying communication protocol.  This choice has a profound effect on the overall architecture because of the design limitations imposed by using datagrams as one's network transport.  I chose UDP because I'm a strong believer in constraints.  One of the biggest mistakes one can make with command and control for distributed systems is pushing too much state.  State costs an awful, awful lot to maintain across a distributed system.  Consequently, any distributed command and control should be ruthless in minimizing the amount of state maintained.
