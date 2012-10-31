@@ -1,20 +1,24 @@
 Some random thoughts and explanations for design decisions regarding the overall architecture.
 
-# UDP
+# UDP Unicast
 
-Chinese Whispers uses UDP for the underlying communication protocol.  This choice has a profound effect on the overall architecture because of the design limitations imposed by using datagrams as one's network transport.  I chose UDP because I'm a strong believer in constraints.  One of the biggest mistakes one can make with command and control for distributed systems is pushing too much state.  State costs an awful, awful lot to maintain across a distributed system.  Consequently, any distributed command and control should be ruthless in minimizing the amount of state maintained.
+Chinese Whispers uses UDP unicast for the underlying communication protocol.  This choice has a profound effect on the overall architecture because of the design limitations imposed by using datagrams as one's network transport.  I chose UDP because I'm a strong believer in constraints.  One of the biggest mistakes one can make with command and control for distributed systems is pushing too much state.  State costs an awful, awful lot to maintain across a distributed system.  Consequently, any distributed command and control should be ruthless in minimizing the amount of state maintained.
 
-One of the surest ways to accomplish this design constraint is to simply not make it possible to pack in excessive state from the ground up.  If you simply cannot pack in one meg of distributed state, then no one is going to be able to do such.  That which is not forbidden is allowed and thus I design systems to forbid certain actions.  Thus, UDP makes an excellent constraint.
+One of the surest ways to accomplish this design constraint is to simply not make it possible to pack in excessive state from the ground up.  If you simply cannot pack in one meg of distributed state, then no one is going to be able to do such.  That which is not forbidden is allowed and thus I design systems to forbid certain actions.  Thus, UDP unicast makes an excellent constraint.
 
-And UDP has a host of other extremely nice properties.  First, it's fast. There is, by definition, no connection set up.  Thus, one can communicate with new members without a lot of expensive session establishment time.  The system, therefore, is extremely reactive and doesn't have the characteristic sluggishness you find in TCP based systems.
+And UDP has a host of other extremely nice properties.  First, it's fast. There is, by definition, no connection set up.  Thus, one can communicate with new members without a lot of expensive session establishment time.  The system, therefore, is extremely reactive and doesn't have the characteristic sluggishness you find in TCP based systems.  Since we have to operate within the MTU, all we have to work with is 1500 bytes and sending 1500 bytes is nothing for modern network.  This means the system is extremely bandwidth efficient.
 
-Another advantage that UDP has is that we need only one socket.  We can talk to any number of parters using only one socket.  From a resource consumption point of view, this is a huge advantage.  With TCP, you only have a connection between two endpoints.  Consequently, what you end up with is N^2 connections.  This number grows pretty huge as the number of members increases.
+Another advantage that UDP unicast has is that we need only one socket.  We can talk to any number of parters using only one socket.  From a resource consumption point of view, this is a huge advantage.  With TCP, you only have a connection between two endpoints.  Consequently, what you end up with is N^2 connections.  This number grows pretty huge as the number of members increases.
 
-And thus UDP based systems are far less complicated.  The N^2 problem with TCP inevitably results in complicated connection caching schemes to try to minimize the vast number of connections required even in moderately sized system.  These schemes are complicated, brittle and add even more latency to an already complicated system.  More complicated means more likely to fail.  More complicated means harder and harder to understand, which means more conceptual bugs at the architectural level.  Not good.
+And thus UDP unicast based systems are far less complicated.  The N^2 problem with TCP inevitably results in complicated connection caching schemes to try to minimize the vast number of connections required even in moderately sized system.  These schemes are complicated, brittle and add even more latency to an already complicated system.  More complicated means more likely to fail.  More complicated means harder and harder to understand, which means more conceptual bugs at the architectural level.  Not good.
 
 With UDP, the communications are butt simple.  The design forces a spartan attitude because you simply don't have much to deal with in the first place.  Unless you're truly insane, it's hard to make anything more complicated either.  Thus, the resulting design is far simpler, far easier to test, far easier to understand, and results in a higher performance, high scaling system than any TCP counterpart.
 
 Which is a very good thing.
+
+Note that the gossip protocol, itself, is extremely robust to missing packets.  Given that the underlying strategy of gossip is random communication, this means that Chinese Whispers is extremely robust in the face of dropped UDP packets.  The very nature of epidemic anti-entropy protocols ensures that there multiple routes to spread the information within the system and if one or two or more routes fail, other routes won't.
+
+Which makes the system kind of un-killable. 
 
 # Hybrid System
 
