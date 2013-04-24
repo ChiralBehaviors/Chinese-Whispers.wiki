@@ -5,7 +5,7 @@ This page describes how to configure the gossip instance using YAML.
 The configuration elements of the gossip instance consist of:
 
 * The gossip parameters
-* The list of seeds
+* The list of gossip seeds
 * The failure detection factory
 
 # Gossip Parameters
@@ -26,3 +26,27 @@ All of the parameters controlling the gossip are optional and default to sensibl
 * **unreachableDelay** - the number of milliseconds to delay before declaring a member unreachable
 
 Note that you don't have to specify the host and port that the gossip instance binds to.  The nature of gossip is that it is a _discovery_ mechanism.  Thus, you only need a few instances that have well known addresses.  Seed members - i.e. the members used to establish the gossip network - will require explicit port configuration, but because you can bind to all addresses on the machine (Use "*" or simply leave the host field empty to bind to all addresses).
+
+# Gossip Seeds
+
+The nature of gossip requires at least one well known member address in order to work.  There is no broadcast capabilities we can take advantage of for primitive discovery.  Thus, every member must have at least one well known address that it can use to discover everyone else.  These well known addresses do not have to be up - well, not unless you have only one that is.
+
+The gossip seed list is simply a list of internet endpoints (host:port) elements.
+
+# Failure Detection Factory
+
+Lastly, the failure detection factory configuration.  This is probably the most complex aspect of the system, and one that I would not suggest you experiment a lot with.  The configuration is polymorphic, and must resolve to a class that implements the [FailureDetectorFactory](https://github.com/Hellblazer/Chinese-Whispers/blob/master/src/main/java/com/hellblazer/gossip/FailureDetectorFactory.java) interface.
+
+Note that this is an optional configuration element, as the default factory is pretty darn good.  You may, however, need to tweak this configuration with larger elements.
+
+The failure detector factories are all POJOs that can be configured through the normal YAML conventions.  The one property required, however, is _"class"_.  This is the fully qualified name of the failure detection factory implementation.  For example, here's the YAML equivalent of the default factory configuration:
+
+    fdFactory:
+        class: com.hellblazer.gossip.fd.AdaptiveFailureDetectorFactory
+        convictionThreshold: 0.9
+        windowSize: 100
+        scale: 0.8
+        expectedSampleInterval: 20000
+        initialSamples: 10
+        minimumInterval: 3000
+
