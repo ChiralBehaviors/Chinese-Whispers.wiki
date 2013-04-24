@@ -39,10 +39,10 @@ Lastly, the failure detection factory configuration.  This is probably the most 
 
 Note that this is an optional configuration element, as the default factory is pretty darn good.  You may, however, need to tweak this configuration with larger elements.
 
-The failure detector factories are all POJOs that can be configured through the normal YAML conventions.  The one property required, however, is _"class"_.  This is the fully qualified name of the failure detection factory implementation.  For example, here's the YAML equivalent of the default factory configuration:
+The failure detector factories are all POJOs that can be configured through the normal YAML conventions.  The one property required, however, is _"class"_.  This is the fully qualified name of the failure detection factory implementation.  For example, here's the YAML equivalent of the [default](https://github.com/Hellblazer/Chinese-Whispers/blob/master/src/main/java/com/hellblazer/gossip/fd/AdaptiveFailureDetectorFactory.java) factory configuration:
 
     fdFactory:
-        class: [com.hellblazer.gossip.fd.AdaptiveFailureDetectorFactory](https://github.com/Hellblazer/Chinese-Whispers/blob/master/src/main/java/com/hellblazer/gossip/fd/AdaptiveFailureDetectorFactory.java)
+        class: com.hellblazer.gossip.fd.AdaptiveFailureDetectorFactory
         convictionThreshold: 0.9
         windowSize: 100
         scale: 0.8
