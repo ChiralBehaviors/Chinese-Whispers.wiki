@@ -42,7 +42,7 @@ Note that this is an optional configuration element, as the default factory is p
 The failure detector factories are all POJOs that can be configured through the normal YAML conventions.  The one property required, however, is _"class"_.  This is the fully qualified name of the failure detection factory implementation.  For example, here's the YAML equivalent of the default factory configuration:
 
     fdFactory:
-        class: com.hellblazer.gossip.fd.AdaptiveFailureDetectorFactory
+        class: [com.hellblazer.gossip.fd.AdaptiveFailureDetectorFactory](https://github.com/Hellblazer/Chinese-Whispers/blob/master/src/main/java/com/hellblazer/gossip/fd/AdaptiveFailureDetectorFactory.java)
         convictionThreshold: 0.9
         windowSize: 100
         scale: 0.8
@@ -50,3 +50,32 @@ The failure detector factories are all POJOs that can be configured through the 
         initialSamples: 10
         minimumInterval: 3000
 
+Please see the individual failure detection factory classes in the [com.hellblazer.gossip.fd](https://github.com/Hellblazer/Chinese-Whispers/tree/master/src/main/java/com/hellblazer/gossip/fd) package for the properties they require for configuration.
+
+# Example full configuration
+
+    cleanupCycles: 5
+    commThreads: 10
+    endpoint: :0
+    gossipInterval: 3
+    gossipUnit: SECONDS
+    heartbeatCycle: 2
+    hmac: HmacMD5
+    hmacKey: I0WDrSNGg60jRYOtI0WDrQ==
+    quarantineDelay: 30000
+    receiveBufferMultiplier: 6
+    sendBufferMultiplier: 5
+    unreachableDelay: 36000
+    
+    seeds: 
+        - localhost:666
+        - localhost:668
+    
+    fdFactory:
+        class: com.hellblazer.gossip.fd.AdaptiveFailureDetectorFactory
+        convictionThreshold: 0.9
+        windowSize: 100
+        scale: 0.8
+        expectedSampleInterval: 20000
+        initialSamples: 10
+        minimumInterval: 3000
