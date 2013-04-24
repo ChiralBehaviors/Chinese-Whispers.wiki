@@ -24,3 +24,5 @@ All of the parameters controlling the gossip are optional and default to sensibl
 * **receiveBufferMultiplier** - the number of buffers to allocate for receiving messages
 * **sendBufferMultiplier** - the number of buffers to allocate for sending messages
 * **unreachableDelay** - the number of milliseconds to delay before declaring a member unreachable
+
+Note that you don't have to specify the host and port that the gossip instance binds to.  The nature of gossip is that it is a _discovery_ mechanism.  Thus, you only need a few instances that have well known addresses.  Seed members - i.e. the members used to establish the gossip network - will require explicit port configuration, but because you can bind to all addresses on the machine (Use "*" or simply leave the host field empty to bind to all addresses).
