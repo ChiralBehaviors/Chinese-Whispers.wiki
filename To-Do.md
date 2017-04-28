@@ -15,7 +15,7 @@ The current scheme works well for moderately sized groups, but can get expensive
 
 ## Incorporate UDP Broadcast
 
-The consensus protocols really like broadcast and when you combine the hierarchical gossip with consensus it turns out that you can now make use of UDP broadcast within a subnet.  This opens up some rather nice properties for quicker discover and important state synchronizing.
+The consensus protocols really like broadcast and when you combine the hierarchical gossip with consensus it turns out that you can now make use of UDP broadcast within a subnet.  This opens up some rather nice properties for quicker discovery and important state synchronizing.
 
 ## Labeling
 
